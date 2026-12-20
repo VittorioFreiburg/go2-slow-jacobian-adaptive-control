@@ -6,6 +6,7 @@
   "@type": "SoftwareSourceCode",
   "name": "go2-slow-jacobian-adaptive-control",
   "version": "1.0.0",
+  "identifier": "https://doi.org/10.5281/zenodo.25455164",
   "description": "Online Slow-Jacobian surrogates (Chain-Rule Mode 1, Secant+Kinematic Floor Mode 2, Frobenius Surrogate Mode 3), Online Adam and Forgetting-Factor RLS baselines, Koopman-Perron-Frobenius sensitivity filtering, and Regime-Stratified Experience Replay for 100 Hz single-trajectory neural adaptive control of an 18-DOF Unitree Go2 quadruped in 500 Hz MuJoCo and pre-registered N=50 domain-randomized ROS 2 loopback emulation.",
   "codeRepository": "https://github.com/VittorioFreiburg/go2-slow-jacobian-adaptive-control",
   "url": "https://github.com/VittorioFreiburg/go2-slow-jacobian-adaptive-control",
@@ -86,7 +87,9 @@
       "@type": "PublicationEvent",
       "name": "Proceedings of the 7th International Conference on Robotics, Computer Vision and Intelligent Systems (ROBOVIS 2027)"
     },
-    "datePublished": "2027"
+    "datePublished": "2027",
+    "sameAs": "https://doi.org/10.5281/zenodo.25455051",
+    "url": "https://doi.org/10.5281/zenodo.25455051"
   },
   "citation": [
     {

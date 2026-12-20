@@ -34,6 +34,32 @@ authors:
     affiliation: "Dipartimento di Matematica, Università di Pisa, Italy"
     orcid: "https://orcid.org/0000-0003-3934-5412"
 version: 1.0.0
+doi: "10.5281/zenodo.25455164"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25455164"
+    description: "Concept DOI for all versions of go2-slow-jacobian-adaptive-control on Zenodo"
+  - type: doi
+    value: "10.5281/zenodo.25455165"
+    description: "Version v1.0.0 archival snapshot on Zenodo"
+  - type: doi
+    value: "10.5281/zenodo.25455051"
+    description: "Main ROBOVIS 2027 paper preprint on Zenodo"
+  - type: doi
+    value: "10.5281/zenodo.25455094"
+    description: "ROBOVIS 2027 presentation slides on Zenodo"
+  - type: doi
+    value: "10.5281/zenodo.25455102"
+    description: "Companion Paper S1 (Theoretical Foundations) on Zenodo"
+  - type: doi
+    value: "10.5281/zenodo.25455104"
+    description: "Companion Paper S2 (System & Reproducibility) on Zenodo"
+  - type: doi
+    value: "10.5281/zenodo.25455109"
+    description: "Companion Paper S3 (Empirical Compendium) on Zenodo"
+  - type: doi
+    value: "10.5281/zenodo.25455128"
+    description: "Companion Narrated English Videos (V0-V3) on Zenodo"
 license: Apache-2.0
 repository-code: "https://github.com/VittorioFreiburg/go2-slow-jacobian-adaptive-control"
 url: "https://github.com/VittorioFreiburg/go2-slow-jacobian-adaptive-control"
@@ -79,6 +105,8 @@ preferred-citation:
       orcid: "https://orcid.org/0000-0003-3934-5412"
   collection-title: "Proceedings of the 7th International Conference on Robotics, Computer Vision and Intelligent Systems (ROBOVIS 2027), Communications in Computer and Information Science (CCIS), Springer"
   year: 2027
+  doi: "10.5281/zenodo.25455051"
+  url: "https://doi.org/10.5281/zenodo.25455051"
   abstract: >-
     Online neural adaptive control compensates for unmodeled payloads and
     terrain shifts on legged robots, but closed-loop weight updates alter the

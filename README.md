@@ -19,6 +19,7 @@
 -->
 # Online Slow-Jacobian Surrogates and Stratified Experience Replay for the Unitree Go2 Quadruped
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25455164.svg)](https://doi.org/10.5281/zenodo.25455164)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
 [![Physics MuJoCo](https://img.shields.io/badge/physics-MuJoCo%203.0+-orange.svg)](https://mujoco.org/)
 [![License Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-green.svg)](LICENSE)
@@ -32,6 +33,18 @@ Official open-source implementation accompanying the ROBOVIS 2027 (Springer CCIS
 Code Repository: [https://github.com/VittorioFreiburg/go2-slow-jacobian-adaptive-control](https://github.com/VittorioFreiburg/go2-slow-jacobian-adaptive-control) · [Supplementary PDFs (S1–S3)](supplementary_material/README.md) · [FAQ & Research Lineage](FAQ.md) · [AI/LLM Index (`llms.txt`)](llms.txt)
 
 > **What is in this repository?** Pure Python/MuJoCo/ROS 2 source code to reproduce every benchmark, ablation, latency profile, and unit test from scratch, plus the three compiled companion PDFs ([S1 Theoretical Foundations](supplementary_material/S1_theoretical_foundations.pdf), [S2 System & Reproducibility](supplementary_material/S2_system_and_reproducibility.pdf), [S3 Extended Empirical Compendium](supplementary_material/S3_empirical_compendium.pdf)). All JSON caches, tables, and movies are generated programmatically by the scripts below—no intermediate build files, LaTeX sources, or pre-baked plot binaries are stored in the repository.
+
+### Archival Resources & Permanent DOIs (Zenodo)
+
+| Artifact | Permanent DOI |
+| :--- | :--- |
+| **Reproducibility Codebase (all versions / `v1.0.0`)** | [`10.5281/zenodo.25455164`](https://doi.org/10.5281/zenodo.25455164) ([`v1.0.0`](https://doi.org/10.5281/zenodo.25455165)) |
+| **Main ROBOVIS 2027 Paper Preprint** | [`10.5281/zenodo.25455051`](https://doi.org/10.5281/zenodo.25455051) |
+| **Conference Presentation Slides (Beamer 16:9 + Malta PPTX)** | [`10.5281/zenodo.25455094`](https://doi.org/10.5281/zenodo.25455094) |
+| **Companion Paper S1 — Theoretical Foundations (33 pp.)** | [`10.5281/zenodo.25455102`](https://doi.org/10.5281/zenodo.25455102) |
+| **Companion Paper S2 — System & Reproducibility (11 pp.)** | [`10.5281/zenodo.25455104`](https://doi.org/10.5281/zenodo.25455104) |
+| **Companion Paper S3 — Extended Empirical Compendium (21 pp.)** | [`10.5281/zenodo.25455109`](https://doi.org/10.5281/zenodo.25455109) |
+| **Narrated English Companion Videos (V0–V3 + `.srt`)** | [`10.5281/zenodo.25455128`](https://doi.org/10.5281/zenodo.25455128) |
 
 ### Highlights
 

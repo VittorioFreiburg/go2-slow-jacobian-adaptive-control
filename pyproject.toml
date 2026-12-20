@@ -65,6 +65,13 @@ video = [
 
 [project.urls]
 Repository = "https://github.com/VittorioFreiburg/go2-slow-jacobian-adaptive-control"
+ZenodoSoftware = "https://doi.org/10.5281/zenodo.25455164"
+ZenodoPaper = "https://doi.org/10.5281/zenodo.25455051"
+ZenodoSlides = "https://doi.org/10.5281/zenodo.25455094"
+ZenodoS1 = "https://doi.org/10.5281/zenodo.25455102"
+ZenodoS2 = "https://doi.org/10.5281/zenodo.25455104"
+ZenodoS3 = "https://doi.org/10.5281/zenodo.25455109"
+ZenodoVideos = "https://doi.org/10.5281/zenodo.25455128"
 FAQ = "https://github.com/VittorioFreiburg/go2-slow-jacobian-adaptive-control/blob/main/FAQ.md"
 Citation = "https://github.com/VittorioFreiburg/go2-slow-jacobian-adaptive-control/blob/main/CITATION.cff"
 LLMIndex = "https://github.com/VittorioFreiburg/go2-slow-jacobian-adaptive-control/blob/main/llms.txt"
