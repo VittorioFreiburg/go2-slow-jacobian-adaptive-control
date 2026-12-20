@@ -43,8 +43,38 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "10.48550/arXiv.2611.15649",
+      "identifier": "10.5281/zenodo.25455051",
       "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.25455094",
+      "relation": "isDocumentedBy",
+      "resource_type": "presentation"
+    },
+    {
+      "identifier": "10.5281/zenodo.25455102",
+      "relation": "isSupplementedBy",
+      "resource_type": "publication-technicalnote"
+    },
+    {
+      "identifier": "10.5281/zenodo.25455104",
+      "relation": "isSupplementedBy",
+      "resource_type": "publication-technicalnote"
+    },
+    {
+      "identifier": "10.5281/zenodo.25455109",
+      "relation": "isSupplementedBy",
+      "resource_type": "publication-technicalnote"
+    },
+    {
+      "identifier": "10.5281/zenodo.25455128",
+      "relation": "isSupplementedBy",
+      "resource_type": "video"
+    },
+    {
+      "identifier": "10.48550/arXiv.2611.15649",
+      "relation": "references",
       "resource_type": "publication-preprint"
     },
     {
