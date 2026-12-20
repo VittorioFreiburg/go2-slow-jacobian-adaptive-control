@@ -1,0 +1,156 @@
+<mujoco model="unitree_go2_edu">
+  <compiler angle="radian" coordinate="local" inertiafromgeom="false"/>
+
+  <visual>
+    <global offwidth="1920" offheight="1080"/>
+    <quality shadowsize="4096" offsamples="4"/>
+    <headlight ambient="0.45 0.45 0.45" diffuse="0.75 0.75 0.75" specular="0.25 0.25 0.25"/>
+  </visual>
+
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" cone="elliptic" impratio="10.0" iterations="50" ls_iterations="10"/>
+
+  <default>
+    <joint armature="0.018" damping="1.8" limited="true"/>
+    <geom condim="3" contype="1" conaffinity="1" friction="0.85 0.02 0.01" solref="0.006 1.0" solimp="0.9 0.95 0.001"/>
+    <motor ctrllimited="true" ctrlrange="-23.7 23.7" forcelimited="true" forcerange="-23.7 23.7" gear="1.0"/>
+  </default>
+
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" rgb1=".18 .24 .30" rgb2=".26 .34 .42" width="512" height="512" mark="edge" markrgb=".4 .5 .6"/>
+    <material name="grid_mat" texture="grid" texrepeat="4 4" texuniform="true" reflectance="0.15"/>
+    <material name="trunk_mat" rgba="0.22 0.25 0.30 1.0"/>
+    <material name="leg_mat" rgba="0.32 0.36 0.42 1.0"/>
+    <material name="foot_mat" rgba="0.10 0.72 0.55 1.0"/>
+    <material name="payload_mat" rgba="0.88 0.24 0.16 0.0"/>
+  </asset>
+
+  <worldbody>
+    <light directional="true" diffuse=".8 .8 .8" specular=".2 .2 .2" pos="0 0 4" dir="0 0 -1" castshadow="true"/>
+    <geom name="floor" type="plane" size="25 25 0.1" material="grid_mat" contype="1" conaffinity="7" friction="0.85 0.02 0.01" solref="0.006 1.0"/>
+
+    <!-- Floating-Base Torso (Nominal trunk mass = 6.920 kg; total robot mass = 15.000 kg) -->
+    <body name="trunk" pos="0 0 0.342">
+      <freejoint name="floating_base"/>
+      <inertial pos="0.021 0.0 -0.005" mass="6.920" diaginertia="0.0792 0.2085 0.2265"/>
+      <geom name="trunk_geom" type="box" size="0.188 0.095 0.057" material="trunk_mat" contype="2" conaffinity="1"/>
+      <site name="imu" pos="0 0 0" size="0.01"/>
+
+      <!-- Unmodeled Asymmetric Payload mounted Front-Left on Torso (+0.14, +0.06, +0.08 m) -->
+      <body name="asymmetric_payload" pos="0.14 0.06 0.08">
+        <inertial pos="0 0 0" mass="1e-6" diaginertia="1e-8 1e-8 1e-8"/>
+        <geom name="payload_geom" type="box" size="0.055 0.045 0.035" material="payload_mat" contype="2" conaffinity="1"/>
+      </body>
+
+      <!-- ==================== FRONT-LEFT (FL) LEG ==================== -->
+      <body name="FL_hip" pos="0.1934 0.0465 0.0">
+        <inertial pos="-0.005 0.010 0.0" mass="0.678" diaginertia="0.0008 0.0011 0.0009"/>
+        <joint name="FL_HAA" axis="1 0 0" range="-1.0472 1.0472" armature="0.015" damping="1.5"/>
+        <geom name="FL_hip_geom" type="cylinder" size="0.032 0.025" euler="1.5708 0 0" material="leg_mat" contype="0" conaffinity="0"/>
+
+        <body name="FL_thigh" pos="0.0 0.0955 0.0">
+          <inertial pos="-0.003 0.0 -0.095" mass="1.152" diaginertia="0.0058 0.0055 0.0011"/>
+          <joint name="FL_HFE" axis="0 1 0" range="-1.5708 3.4907" armature="0.018" damping="1.8"/>
+          <geom name="FL_thigh_geom" type="capsule" fromto="0 0 0 0 0 -0.213" size="0.020" material="leg_mat" contype="0" conaffinity="0"/>
+
+          <body name="FL_calf" pos="0.0 0.0 -0.213">
+            <inertial pos="0.005 0.0 -0.115" mass="0.190" diaginertia="0.0012 0.0012 0.0002"/>
+            <joint name="FL_KFE" axis="0 1 0" range="-2.7227 -0.8378" armature="0.018" damping="1.8"/>
+            <geom name="FL_calf_geom" type="capsule" fromto="0 0 0 0 0 -0.213" size="0.015" material="leg_mat" contype="0" conaffinity="0"/>
+            <geom name="FL_foot_geom" type="sphere" pos="0 0 -0.213" size="0.022" material="foot_mat" contype="4" conaffinity="1" friction="0.85 0.02 0.01" solref="0.006 0.95"/>
+            <site name="FL_foot_site" pos="0 0 -0.213" size="0.023"/>
+          </body>
+        </body>
+      </body>
+
+      <!-- ==================== FRONT-RIGHT (FR) LEG ==================== -->
+      <body name="FR_hip" pos="0.1934 -0.0465 0.0">
+        <inertial pos="-0.005 -0.010 0.0" mass="0.678" diaginertia="0.0008 0.0011 0.0009"/>
+        <joint name="FR_HAA" axis="1 0 0" range="-1.0472 1.0472" armature="0.015" damping="1.5"/>
+        <geom name="FR_hip_geom" type="cylinder" size="0.032 0.025" euler="1.5708 0 0" material="leg_mat" contype="0" conaffinity="0"/>
+
+        <body name="FR_thigh" pos="0.0 -0.0955 0.0">
+          <inertial pos="-0.003 0.0 -0.095" mass="1.152" diaginertia="0.0058 0.0055 0.0011"/>
+          <joint name="FR_HFE" axis="0 1 0" range="-1.5708 3.4907" armature="0.018" damping="1.8"/>
+          <geom name="FR_thigh_geom" type="capsule" fromto="0 0 0 0 0 -0.213" size="0.020" material="leg_mat" contype="0" conaffinity="0"/>
+
+          <body name="FR_calf" pos="0.0 0.0 -0.213">
+            <inertial pos="0.005 0.0 -0.115" mass="0.190" diaginertia="0.0012 0.0012 0.0002"/>
+            <joint name="FR_KFE" axis="0 1 0" range="-2.7227 -0.8378" armature="0.018" damping="1.8"/>
+            <geom name="FR_calf_geom" type="capsule" fromto="0 0 0 0 0 -0.213" size="0.015" material="leg_mat" contype="0" conaffinity="0"/>
+            <geom name="FR_foot_geom" type="sphere" pos="0 0 -0.213" size="0.022" material="foot_mat" contype="4" conaffinity="1" friction="0.85 0.02 0.01" solref="0.006 0.95"/>
+            <site name="FR_foot_site" pos="0 0 -0.213" size="0.023"/>
+          </body>
+        </body>
+      </body>
+
+      <!-- ==================== REAR-LEFT (RL) LEG ==================== -->
+      <body name="RL_hip" pos="-0.1934 0.0465 0.0">
+        <inertial pos="0.005 0.010 0.0" mass="0.678" diaginertia="0.0008 0.0011 0.0009"/>
+        <joint name="RL_HAA" axis="1 0 0" range="-1.0472 1.0472" armature="0.015" damping="1.5"/>
+        <geom name="RL_hip_geom" type="cylinder" size="0.032 0.025" euler="1.5708 0 0" material="leg_mat" contype="0" conaffinity="0"/>
+
+        <body name="RL_thigh" pos="0.0 0.0955 0.0">
+          <inertial pos="-0.003 0.0 -0.095" mass="1.152" diaginertia="0.0058 0.0055 0.0011"/>
+          <joint name="RL_HFE" axis="0 1 0" range="-1.5708 3.4907" armature="0.018" damping="1.8"/>
+          <geom name="RL_thigh_geom" type="capsule" fromto="0 0 0 0 0 -0.213" size="0.020" material="leg_mat" contype="0" conaffinity="0"/>
+
+          <body name="RL_calf" pos="0.0 0.0 -0.213">
+            <inertial pos="0.005 0.0 -0.115" mass="0.190" diaginertia="0.0012 0.0012 0.0002"/>
+            <joint name="RL_KFE" axis="0 1 0" range="-2.7227 -0.8378" armature="0.018" damping="1.8"/>
+            <geom name="RL_calf_geom" type="capsule" fromto="0 0 0 0 0 -0.213" size="0.015" material="leg_mat" contype="0" conaffinity="0"/>
+            <geom name="RL_foot_geom" type="sphere" pos="0 0 -0.213" size="0.022" material="foot_mat" contype="4" conaffinity="1" friction="0.85 0.02 0.01" solref="0.006 0.95"/>
+            <site name="RL_foot_site" pos="0 0 -0.213" size="0.023"/>
+          </body>
+        </body>
+      </body>
+
+      <!-- ==================== REAR-RIGHT (RR) LEG ==================== -->
+      <body name="RR_hip" pos="-0.1934 -0.0465 0.0">
+        <inertial pos="0.005 -0.010 0.0" mass="0.678" diaginertia="0.0008 0.0011 0.0009"/>
+        <joint name="RR_HAA" axis="1 0 0" range="-1.0472 1.0472" armature="0.015" damping="1.5"/>
+        <geom name="RR_hip_geom" type="cylinder" size="0.032 0.025" euler="1.5708 0 0" material="leg_mat" contype="0" conaffinity="0"/>
+
+        <body name="RR_thigh" pos="0.0 -0.0955 0.0">
+          <inertial pos="-0.003 0.0 -0.095" mass="1.152" diaginertia="0.0058 0.0055 0.0011"/>
+          <joint name="RR_HFE" axis="0 1 0" range="-1.5708 3.4907" armature="0.018" damping="1.8"/>
+          <geom name="RR_thigh_geom" type="capsule" fromto="0 0 0 0 0 -0.213" size="0.020" material="leg_mat" contype="0" conaffinity="0"/>
+
+          <body name="RR_calf" pos="0.0 0.0 -0.213">
+            <inertial pos="0.005 0.0 -0.115" mass="0.190" diaginertia="0.0012 0.0012 0.0002"/>
+            <joint name="RR_KFE" axis="0 1 0" range="-2.7227 -0.8378" armature="0.018" damping="1.8"/>
+            <geom name="RR_calf_geom" type="capsule" fromto="0 0 0 0 0 -0.213" size="0.015" material="leg_mat" contype="0" conaffinity="0"/>
+            <geom name="RR_foot_geom" type="sphere" pos="0 0 -0.213" size="0.022" material="foot_mat" contype="4" conaffinity="1" friction="0.85 0.02 0.01" solref="0.006 0.95"/>
+            <site name="RR_foot_site" pos="0 0 -0.213" size="0.023"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <motor name="FL_HAA_motor" joint="FL_HAA"/>
+    <motor name="FL_HFE_motor" joint="FL_HFE"/>
+    <motor name="FL_KFE_motor" joint="FL_KFE"/>
+    <motor name="FR_HAA_motor" joint="FR_HAA"/>
+    <motor name="FR_HFE_motor" joint="FR_HFE"/>
+    <motor name="FR_KFE_motor" joint="FR_KFE"/>
+    <motor name="RL_HAA_motor" joint="RL_HAA"/>
+    <motor name="RL_HFE_motor" joint="RL_HFE"/>
+    <motor name="RL_KFE_motor" joint="RL_KFE"/>
+    <motor name="RR_HAA_motor" joint="RR_HAA"/>
+    <motor name="RR_HFE_motor" joint="RR_HFE"/>
+    <motor name="RR_KFE_motor" joint="RR_KFE"/>
+  </actuator>
+
+  <sensor>
+    <framequat name="imu_quat" objtype="site" objname="imu"/>
+    <gyro name="imu_gyro" site="imu"/>
+    <accelerometer name="imu_acc" site="imu"/>
+    <framepos name="base_pos" objtype="site" objname="imu"/>
+    <framelinvel name="base_linvel" objtype="site" objname="imu"/>
+    <touch name="FL_touch" site="FL_foot_site"/>
+    <touch name="FR_touch" site="FR_foot_site"/>
+    <touch name="RL_touch" site="RL_foot_site"/>
+    <touch name="RR_touch" site="RR_foot_site"/>
+  </sensor>
+</mujoco>

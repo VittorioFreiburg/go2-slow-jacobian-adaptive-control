@@ -1,0 +1,95 @@
+# Online Slow-Jacobian Surrogates and Stratified Experience Replay for Unitree Go2 Adaptive Control
+
+> Official Python/MuJoCo/ROS 2 implementation for *"From Distributional Operators to Single-Trajectory Simulated Quadruped Control: Online Slow-Jacobian Surrogates and Stratified Experience Replay"* (Vittorio Lippi, Massimo Satler & Stefano Galatolo, ROBOVIS 2027, Springer CCIS). Translates infinite-dimensional Self-Consistent Transfer Operator (STO) stability theory into a 100 Hz, 70-parameter CPU controller (`1.21-1.35 ms` deployment median, `4.45-7.09 ms` max, `0/1900 > 10 ms` on single-threaded `Intel Core i9-13900H`, zero GPU) for an 18-DOF floating-base quadruped under unmodeled payloads, terrain compliance shifts, standing pauses, and pre-registered `N=50` domain-randomized (DR) ROS 2 loopback emulation.
+
+## Core Mathematical Equations & Glossary
+
+- **Closed-Loop Law (`p = 70`, `h = 10`, `n = 12`, `m = 6`):**
+  `u_k = u_base(x_k, x_ref_k) - g(x_k, theta_k)`, mapped via synergy allocation `T_alloc = 2.1 * V` and orthogonal nullspace damper `tau_null` onto 12 motors clipped at `+/- 23.7 Nm`.
+- **Action Error (`R_A != 0`):**
+  When payload or terrain shifts break calibration invariance, `R_A := P_{theta_off} mu_off - mu_off != 0`; every weight update shifts the future visited-state distribution `mu_theta` (distinct from distributional reinforcement learning: no reward distribution or environment model is learned).
+- **Effective Slow Jacobian (`J_*`):**
+  `J_* = H_* + C_* R_* B_*`, where `H_*` is fixed-distribution curvature (Generalized Gauss-Newton `H_hat_k`), `B_* = (D_theta P_{theta_*}) mu_*` is push-forward sensitivity, `R_* = (Id - P_*)^{-1}` is the transfer-operator resolvent, and `C_* = D_mu G(mu_*, theta_*)` converts distribution shift back into a gradient change.
+- **Adiabatic Stability Proxy (`delta_c` & `eta_c = 2.0`):**
+  `delta_c = 2 / lambda_max^{sym}(J_*)`; adaptive step `delta_k = eta / L_hat_{theta,k}` (`eta = 1.68 < 2`). Fixed-Distribution GGN omits `C_* R_* B_*`, underestimates single-trajectory curvature by `49.7%` (`1.99x`), and bifurcates into 35-50 Hz period-doubling chattering past `eta_c = 2.0`. Across all 1,900 nominal Phase-3 steps, `min Re(lambda_j) >= 0.074 > 0` and symmetric `delta_c` matches exact nonsymmetric `delta_c^lin` within `1.15%` median (`8.82%` max).
+- **Regime-Stratified Experience Replay (`B_k`, `R = 4`, `N_B = 32`, `n_r = 8`):**
+  Partitions states into `{stance, trot_A, flexion, trot_B}`. During standing holds `> 0.32 s`, FIFO-32 collapses curvature rank to `m = 6`, whereas `B_k` preserves rank `>= 25` (`26` in Modes 2-3) at a documented local tracking RMSE trade-off relative to FIFO-32.
+- **Koopman-Perron-Frobenius Sensitivity Filter (`S_k`):**
+  Projects `R_* B_*` onto the single trajectory via `S_{k+1} = Phi_k S_k + Lambda_k` in `O(n^2 p)`, damped isotropically across contact regime switches (`S_k <- 0.70 S_k`).
+- **Three Online Curvature Surrogates (`compute_diagnostics=False` deploy path on `Intel Core i9-13900H`):**
+  - **Mode 1 (`mode1_chain`, `1.35 ms` med / `6.74 ms` max):** Warm-started power iteration on `H_hat_k + CRB_k^{chain}` using nominal ZOH plant Jacobians; `37/50 [0.60, 0.85]` DR survival (`t_P3 = 17.75 s`).
+  - **Mode 2 (`mode2_secant`, `1.21 ms` med / `7.09 ms` max, reduced kinematic-model variant):** Barzilai-Borwein secant over lag `tau = 4` blended with bounded double-integrator kinematic floor (`rho(Phi_kin) = 0.82`, `c_kin = 1.75`); requires zero `df/dx, df/du`. Raw secants are positive on `< 3%` of Phase-3 steps across relinearized/raw/live diagnostics (Zero-Secant matches Full Mode 2 identically at `30/50 [0.45, 0.74]` DR).
+  - **Mode 3 (`mode3_frob`, `1.23 ms` med / `4.45 ms` max):** Empirically calibrated Weyl Frobenius surrogate `lambda_max(H_hat_k) + 0.42 ||CRB_k^{chain}||_F`, skipping the second power iteration; `0.189 rad / 0.171 Nm` nominal and `36/50 [0.58, 0.84]` DR survival.
+- **External Baselines:** Online Adam (`lr = 0.08`, `35/50` DR, `0.96 ms` med / `11.18 ms` max with `1/1900` OS jitter spike) and Forgetting-Factor RLS (`gamma = 0.995, alpha = 1`, `33/50` DR, `0.28 ms` med, standing-hold inverse-covariance windup `tr(P_k): 28.6 -> 90.1`).
+
+## Verified Camera-Ready Benchmark Summary (18-DOF MuJoCo, 26.0 s, `eta = 1.68`)
+
+| Controller | Nominal RMSE [rad] | Nominal Slew [Nm/s] | Nominal Chatt [Nm] | Hold Rank / Fell | DR (`N=50`) Surv. [95% CI] | DR PF RMSE [rad] | DR PF Chatt [Nm] |
+| --- | ---: | ---: | ---: | :---: | :---: | :---: | :---: |
+| Ensemble STO Ref. (`N_env=256`) | 0.201 | 1156.3 | 0.182 | 23 / No | -- | -- | -- |
+| Ensemble GGN Ref. (`N_env=256`) | 0.204 | 1132.9 | 0.193 | 26 / No | -- | -- | -- |
+| Fixed Nominal (No Adapt.) | 1.246 | 883.2 | 0.000 | 6 / 17.23s | 2/50 [0.00, 0.14] | 0.360 +/- 0.138 | 0.000 +/- 0.000 |
+| Unclipped SGD (`N_B=1`) | 0.145 | 1294.4 | 0.531 | 6 / No | 31/50 [0.47, 0.75] | 0.171 +/- 0.049 | 0.590 +/- 0.146 |
+| Fixed Clipping (ICINCO '26) | 1.279 | 1887.3 | 1.394 | 6 / 17.48s | 21/50 [0.28, 0.57] | 0.224 +/- 0.056 | 0.129 +/- 0.038 |
+| Fixed-Dist. GGN (`N_B=1`) | 0.150 | 1267.0 | 0.437 | 6 / No | 33/50 [0.51, 0.79] | 0.180 +/- 0.065 | 0.483 +/- 0.121 |
+| Fixed-Dist. GGN (FIFO-32) | 0.157 | 1196.1 | 0.171 | 6 / No | 35/50 [0.55, 0.82] | 0.183 +/- 0.048 | 0.208 +/- 0.079 |
+| Fixed-Dist. GGN (`B_k`, `eta=1.68`) | 0.226 | 1127.1 | 0.242 | 25 / No | 36/50 [0.58, 0.84] | 0.215 +/- 0.036 | 0.207 +/- 0.110 |
+| Conservative GGN (`B_k`, `eta=0.84`) | 0.203 | 1122.3 | 0.174 | 24 / No | 33/50 [0.51, 0.79] | 0.209 +/- 0.040 | 0.173 +/- 0.053 |
+| Online Adam (`B_k`, `lr=0.08`) | 0.190 | 1174.0 | 0.179 | 25 / No | 35/50 [0.55, 0.82] | 0.230 +/- 0.062 | 0.171 +/- 0.059 |
+| Forgetting RLS (`gamma=0.995`) | 0.146 | 1227.3 | 0.222 | -- / No | 33/50 [0.51, 0.79] | 0.181 +/- 0.055 | 0.294 +/- 0.136 |
+| **Proposed Mode 1 (`B_k`)** | 0.213 | 1163.8 | 0.204 | 25 / No | **37/50** [0.60, 0.85] | 0.211 +/- 0.036 | 0.175 +/- 0.054 |
+| **Proposed Mode 2 (`B_k`, Kin.)** | 0.205 | 1163.1 | 0.236 | **26** / No | 30/50 [0.45, 0.74] | 0.215 +/- 0.044 | 0.225 +/- 0.059 |
+| **Proposed Mode 3 (`B_k`, Frob.)** | 0.189 | 1179.1 | **0.171** | **26** / No | 36/50 [0.58, 0.84] | 0.216 +/- 0.049 | 0.178 +/- 0.066 |
+
+*Key statistical & stress checks:* At `eta = 3.00`, Mode 1 achieves `0.167 Nm` vs `6.929 Nm` for Fixed-Dist. GGN pushed past its static limit (`41.4x` lower chattering; observed gain margin `>= 1.5x`). Across `N=50` DR trials (`46` Phase-3-reachable; 4 yielding seeds fall in frozen Phase 2 across all calibrated controllers), pairwise survival among well-conditioned adaptive methods (`33-37/50`) is not statistically significant (all exact McNemar `p >= 0.125`), while Mode 1 significantly beats Fixed Clipping (`p < 1e-4`) and Mode 2 (`p = 0.016`). Automated test suite: `pytest` (`18/18` passing).
+
+## Repository & Documentation Map
+
+- [FAQ.md](FAQ.md): Comprehensive Q&A guide covering Action Error, STO theory, Mode 1/2/3 comparison, standing-hold rank collapse, latency/compute budgets, adaptation to new robots, and the Lippi, Satler & Galatolo research lineage.
+- [README.md](README.md): Main repository overview, installation, quickstart, reproduction commands, and MuJoCo notes.
+- [supplementary_material/README.md](supplementary_material/README.md): Compiled Companion Papers S1 (`S1_theoretical_foundations.pdf`, 33 pp.), S2 (`S2_system_and_reproducibility.pdf`, 11 pp.), and S3 (`S3_empirical_compendium.pdf`, 21 pp.).
+- [CITATION.cff](CITATION.cff): Machine-readable Citation File Format (CFF 1.2.0) with full scholarly lineage.
+- [codemeta.json](codemeta.json): Schema.org / CodeMeta v2.0 JSON-LD software metadata.
+- [.zenodo.json](.zenodo.json): Zenodo software deposition metadata schema.
+- [src/learners/slow_jacobian_learner.py](src/learners/slow_jacobian_learner.py): `LearnerConfig`, `StratifiedReplayBuffer`, `MLPCompensator` (`p=70`), and `SlowJacobianLearner` (Modes 1-3, GGN, Online Adam, Forgetting-Factor RLS, `compute_diagnostics=False` deploy fast path).
+- [src/plants/abstract_plant.py](src/plants/abstract_plant.py): Plant-agnostic `AbstractPlant` interface for adapting new robots/simulators.
+- [src/plants/unitree_go2_mujoco.py](src/plants/unitree_go2_mujoco.py): 18-DOF MuJoCo physics plant `UnitreeGo2MuJoCoPlant` and 256-robot `UnitreeGo2MuJoCoEnsemble`.
+- [src/bridges/go2_ros2_bridge.py](src/bridges/go2_ros2_bridge.py): `UnitreeGo2ROS2Bridge` (`ROS2BridgeConfig`) CycloneDDS HAL loopback and optional FOH delay compensation.
+- [examples/quickstart_closed_loop.py](examples/quickstart_closed_loop.py): Self-contained 26.0 s closed-loop rollout script matching benchmark rows.
+- [examples/inspect_go2_model.py](examples/inspect_go2_model.py): MuJoCo kinematic/actuator/sensor inspector and offscreen renderer.
+- [experiments/run_mujoco_comprehensive_benchmark.py](experiments/run_mujoco_comprehensive_benchmark.py): Main 3-phase benchmark & figure generator.
+- [experiments/run_camera_ready_dr50.py](experiments/run_camera_ready_dr50.py): Pre-registered `N=50` DR ROS 2 suite with exact Clopper-Pearson, McNemar, and Wilcoxon statistics.
+- [experiments/run_camera_ready_nominal_baselines.py](experiments/run_camera_ready_nominal_baselines.py): Online Adam & Forgetting-Factor RLS sweeps and stress regimes.
+- [experiments/run_latency_benchmark.py](experiments/run_latency_benchmark.py): E2 single-threaded CPU latency benchmark (deploy vs. telemetry).
+- [experiments/run_mode2_live_secant_check.py](experiments/run_mode2_live_secant_check.py): Mode 2 relinearized vs. raw vs. live secant diagnostic.
+- [experiments/export_paper_artifacts.py](experiments/export_paper_artifacts.py): Exports `paper/generated/` LaTeX tables and macros strictly from verified JSON outputs.
+- [scripts/verify_reviewer_points.py](scripts/verify_reviewer_points.py): Independent verification of nonsymmetric spectral margins, rank bounds, and saturation diagnostics.
+- [scripts/generate_experiment_movie.py](scripts/generate_experiment_movie.py): Generates the synchronized 3-way 18-DOF MuJoCo comparative MP4 & HTML5 video telemetry player.
+- [tests/](tests/): 18 automated physics, learner, Adam/RLS, bridge, and STO theory tests (`pytest`).
+
+## Research Lineage
+
+1. **V. Lippi & T. Mergner (2017)** — *Human-derived disturbance estimation and compensation (DEC) method lends itself to a modular sensorimotor control in a humanoid robot*, *Frontiers in Neurorobotics*, 11:49 — DOI: `https://doi.org/10.3389/fnbot.2017.00049`
+2. **V. Lippi (2018)** — *Prediction in the Context of a Human-Inspired Posture Control Model*, *Robotics and Autonomous Systems*, 107:63-70 — DOI: `https://doi.org/10.1016/j.robot.2018.05.012`
+3. **V. Lippi, C. Camardella, A. Filippeschi & F. Porcini (2021)** — *Identification of Gait Phases with Neural Networks for Smooth Transparent Control of a Lower Limb Exoskeleton*, *Proc. 18th ICINCO*, pp. 171-178, SCITEPRESS — DOI: `https://doi.org/10.5220/0010554401710178`
+4. **S. Galatolo (2022)** — *Self-Consistent Transfer Operators: Invariant Measures, Convergence to Equilibrium, Linear Response and Control of the Statistical Properties*, *Communications in Mathematical Physics*, 395(2):715-772 — DOI: `https://doi.org/10.1007/s00220-022-04444-4`
+5. **V. Lippi (2026)** — *Learning Changes the World and Then What Was Learned Has Changed: Training and Deploying Neural Networks in the Control Loop*, *Proc. 23rd ICINCO*, Vol. 1, pp. 15-26 — DOI: `https://doi.org/10.5220/0015198100004979` | arXiv: `https://arxiv.org/abs/2610.22084` | Code: `https://github.com/VittorioFreiburg/Action-Error` | Zenodo: `https://doi.org/10.5281/zenodo.22774300`
+6. **S. Galatolo & V. Lippi (2026)** — *Autonomous Neural Adaptive Control as a Self-Consistent Transfer Operator*, `arXiv:2611.15649` — DOI: `https://doi.org/10.48550/arXiv.2611.15649` | Code: `https://github.com/VittorioFreiburg/sto-adaptive-control` | Zenodo: `https://doi.org/10.5281/zenodo.24112629`
+7. **V. Lippi, M. Satler & S. Galatolo (2027)** — *From Distributional Operators to Single-Trajectory Simulated Quadruped Control: Online Slow-Jacobian Surrogates and Stratified Experience Replay*, *Proc. 7th ROBOVIS* (Springer CCIS) — this repository: `https://github.com/VittorioFreiburg/go2-slow-jacobian-adaptive-control`
+
+- **Authors & ORCIDs:**
+  - Vittorio Lippi (`https://orcid.org/0000-0001-5520-8974`, Calejo Hybrid Intelligence AB, Tärnaby, Sweden)
+  - Massimo Satler (`https://orcid.org/0000-0001-6731-3114`, Institute of Mechanical Intelligence, Scuola Superiore Sant'Anna, Pisa, Italy)
+  - Stefano Galatolo (`https://orcid.org/0000-0003-3934-5412`, Dipartimento di Matematica, Università di Pisa, Italy)
+
+## BibTeX Citation
+
+```bibtex
+@inproceedings{lippi2027slowjacobian,
+  title     = {From Distributional Operators to Single-Trajectory Simulated Quadruped Control: Online Slow-Jacobian Surrogates and Stratified Experience Replay},
+  author    = {Lippi, Vittorio and Satler, Massimo and Galatolo, Stefano},
+  booktitle = {Proceedings of the 7th International Conference on Robotics, Computer Vision and Intelligent Systems (ROBOVIS 2027), Communications in Computer and Information Science (CCIS)},
+  publisher = {Springer},
+  year      = {2027}
+}
+```

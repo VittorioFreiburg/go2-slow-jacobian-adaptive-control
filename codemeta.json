@@ -1,0 +1,194 @@
+{
+  "@context": [
+    "https://doi.org/10.5063/schema/codemeta-2.0",
+    "https://schema.org"
+  ],
+  "@type": "SoftwareSourceCode",
+  "name": "go2-slow-jacobian-adaptive-control",
+  "version": "1.0.0",
+  "description": "Online Slow-Jacobian surrogates (Chain-Rule Mode 1, Secant+Kinematic Floor Mode 2, Frobenius Surrogate Mode 3), Online Adam and Forgetting-Factor RLS baselines, Koopman-Perron-Frobenius sensitivity filtering, and Regime-Stratified Experience Replay for 100 Hz single-trajectory neural adaptive control of an 18-DOF Unitree Go2 quadruped in 500 Hz MuJoCo and pre-registered N=50 domain-randomized ROS 2 loopback emulation.",
+  "codeRepository": "https://github.com/VittorioFreiburg/go2-slow-jacobian-adaptive-control",
+  "url": "https://github.com/VittorioFreiburg/go2-slow-jacobian-adaptive-control",
+  "license": "https://spdx.org/licenses/Apache-2.0",
+  "programmingLanguage": [
+    "Python"
+  ],
+  "runtimePlatform": [
+    "Python >= 3.9",
+    "MuJoCo >= 3.0.0",
+    "ROS 2 Humble / Iron (optional, Eclipse CycloneDDS)"
+  ],
+  "softwareRequirements": [
+    "numpy>=1.22.0",
+    "scipy>=1.9.0",
+    "mujoco>=3.0.0",
+    "matplotlib>=3.5.0"
+  ],
+  "keywords": [
+    "Self-Consistent Transfer Operators",
+    "Effective Slow Jacobian",
+    "Action Error",
+    "Neural Adaptive Control",
+    "Stratified Experience Replay",
+    "Koopman-Perron-Frobenius Duality",
+    "Barzilai-Borwein Secant",
+    "Frobenius Norm Bound",
+    "Unitree Go2",
+    "Quadruped Control",
+    "MuJoCo",
+    "ROS 2",
+    "Closed-Loop Distribution Shift",
+    "Identifiability Trap"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0000-0001-5520-8974",
+      "givenName": "Vittorio",
+      "familyName": "Lippi",
+      "email": "vittorio.lippi@calejo.ai",
+      "sameAs": "https://github.com/VittorioFreiburg",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Calejo Hybrid Intelligence AB",
+        "address": "Mellansjö 109, 925 92 Tärnaby, Sweden"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0000-0001-6731-3114",
+      "givenName": "Massimo",
+      "familyName": "Satler",
+      "email": "massimo.satler@santannapisa.it",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Institute of Mechanical Intelligence, Scuola Superiore Sant'Anna",
+        "address": "Via Alamanni 13B, 56010 Ghezzano, San Giuliano Terme (PI), Italy"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0000-0003-3934-5412",
+      "givenName": "Stefano",
+      "familyName": "Galatolo",
+      "email": "stefano.galatolo@unipi.it",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Dipartimento di Matematica, Università di Pisa",
+        "address": "Largo Bruno Pontecorvo 5, 56127 Pisa, Italy"
+      }
+    }
+  ],
+  "referencePublication": {
+    "@type": "ScholarlyArticle",
+    "name": "From Distributional Operators to Single-Trajectory Simulated Quadruped Control: Online Slow-Jacobian Surrogates and Stratified Experience Replay",
+    "isPartOf": {
+      "@type": "PublicationEvent",
+      "name": "Proceedings of the 7th International Conference on Robotics, Computer Vision and Intelligent Systems (ROBOVIS 2027)"
+    },
+    "datePublished": "2027"
+  },
+  "citation": [
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Autonomous Neural Adaptive Control as a Self-Consistent Transfer Operator",
+      "author": [
+        { "@type": "Person", "@id": "https://orcid.org/0000-0003-3934-5412", "name": "Stefano Galatolo" },
+        { "@type": "Person", "@id": "https://orcid.org/0000-0001-5520-8974", "name": "Vittorio Lippi" }
+      ],
+      "datePublished": "2026",
+      "sameAs": "https://doi.org/10.48550/arXiv.2611.15649",
+      "url": "https://arxiv.org/abs/2611.15649"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "sto-adaptive-control",
+      "codeRepository": "https://github.com/VittorioFreiburg/sto-adaptive-control",
+      "sameAs": "https://doi.org/10.5281/zenodo.24112629"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Learning Changes the World and Then What Was Learned Has Changed: Training and Deploying Neural Networks in the Control Loop",
+      "author": [
+        { "@type": "Person", "@id": "https://orcid.org/0000-0001-5520-8974", "name": "Vittorio Lippi" }
+      ],
+      "isPartOf": {
+        "@type": "PublicationVolume",
+        "name": "Proceedings of the 23rd International Conference on Informatics in Control, Automation and Robotics (ICINCO)"
+      },
+      "datePublished": "2026",
+      "sameAs": "https://doi.org/10.5220/0015198100004979",
+      "url": "https://arxiv.org/abs/2610.22084"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Action-Error",
+      "codeRepository": "https://github.com/VittorioFreiburg/Action-Error",
+      "sameAs": "https://doi.org/10.5281/zenodo.22774300"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Self-Consistent Transfer Operators: Invariant Measures, Convergence to Equilibrium, Linear Response and Control of the Statistical Properties",
+      "author": [
+        { "@type": "Person", "@id": "https://orcid.org/0000-0003-3934-5412", "name": "Stefano Galatolo" }
+      ],
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "Communications in Mathematical Physics"
+      },
+      "volumeNumber": "395",
+      "issueNumber": "2",
+      "pagination": "715-772",
+      "datePublished": "2022",
+      "sameAs": "https://doi.org/10.1007/s00220-022-04444-4"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Prediction in the Context of a Human-Inspired Posture Control Model",
+      "author": [
+        { "@type": "Person", "@id": "https://orcid.org/0000-0001-5520-8974", "name": "Vittorio Lippi" }
+      ],
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "Robotics and Autonomous Systems"
+      },
+      "volumeNumber": "107",
+      "pagination": "63-70",
+      "datePublished": "2018",
+      "sameAs": "https://doi.org/10.1016/j.robot.2018.05.012"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Human-derived disturbance estimation and compensation (DEC) method lends itself to a modular sensorimotor control in a humanoid robot",
+      "author": [
+        { "@type": "Person", "@id": "https://orcid.org/0000-0001-5520-8974", "name": "Vittorio Lippi" },
+        { "@type": "Person", "name": "Thomas Mergner" }
+      ],
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "Frontiers in Neurorobotics"
+      },
+      "volumeNumber": "11",
+      "pagination": "49",
+      "datePublished": "2017",
+      "sameAs": "https://doi.org/10.3389/fnbot.2017.00049"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Identification of Gait Phases with Neural Networks for Smooth Transparent Control of a Lower Limb Exoskeleton",
+      "author": [
+        { "@type": "Person", "@id": "https://orcid.org/0000-0001-5520-8974", "name": "Vittorio Lippi" },
+        { "@type": "Person", "name": "Cristian Camardella" },
+        { "@type": "Person", "name": "Alessandro Filippeschi" },
+        { "@type": "Person", "name": "Francesco Porcini" }
+      ],
+      "isPartOf": {
+        "@type": "PublicationVolume",
+        "name": "Proceedings of the 18th International Conference on Informatics in Control, Automation and Robotics (ICINCO)"
+      },
+      "pagination": "171-178",
+      "datePublished": "2021",
+      "sameAs": "https://doi.org/10.5220/0010554401710178"
+    }
+  ]
+}

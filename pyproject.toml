@@ -1,0 +1,83 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "go2-adaptive-control"
+version = "1.0.0"
+description = "Online Slow-Jacobian Surrogates and Stratified Experience Replay for the Unitree Go2 Quadruped"
+readme = "README.md"
+authors = [
+    { name = "Vittorio Lippi", email = "vittorio.lippi@calejo.ai" },
+    { name = "Massimo Satler", email = "massimo.satler@santannapisa.it" },
+    { name = "Stefano Galatolo", email = "stefano.galatolo@unipi.it" }
+]
+license = { text = "Apache-2.0" }
+requires-python = ">=3.9"
+keywords = [
+    "adaptive-control",
+    "neural-adaptive-control",
+    "self-consistent-transfer-operators",
+    "slow-jacobian",
+    "action-error",
+    "stratified-experience-replay",
+    "koopman-operator",
+    "barzilai-borwein",
+    "quadruped",
+    "unitree-go2",
+    "mujoco",
+    "ros2",
+    "robotics",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "numpy>=1.22.0",
+    "scipy>=1.9.0",
+    "mujoco>=3.0.0",
+    "matplotlib>=3.5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+]
+# Only needed by scripts/generate_experiment_movie.py (MP4 + HTML5 player)
+video = [
+    "imageio>=2.30",
+    "imageio-ffmpeg>=0.4",
+    "pillow>=9.0",
+]
+
+[project.urls]
+Repository = "https://github.com/VittorioFreiburg/go2-slow-jacobian-adaptive-control"
+FAQ = "https://github.com/VittorioFreiburg/go2-slow-jacobian-adaptive-control/blob/main/FAQ.md"
+Citation = "https://github.com/VittorioFreiburg/go2-slow-jacobian-adaptive-control/blob/main/CITATION.cff"
+LLMIndex = "https://github.com/VittorioFreiburg/go2-slow-jacobian-adaptive-control/blob/main/llms.txt"
+CompanionTheoryPaper = "https://arxiv.org/abs/2611.15649"
+CompanionTheoryCode = "https://github.com/VittorioFreiburg/sto-adaptive-control"
+ActionErrorPaper = "https://doi.org/10.5220/0015198100004979"
+ActionErrorCode = "https://github.com/VittorioFreiburg/Action-Error"
+FoundationalSTOPaper = "https://doi.org/10.1007/s00220-022-04444-4"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

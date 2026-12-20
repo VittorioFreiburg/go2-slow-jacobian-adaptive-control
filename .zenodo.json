@@ -1,0 +1,91 @@
+{
+  "upload_type": "software",
+  "title": "go2-slow-jacobian-adaptive-control: Online Slow-Jacobian Surrogates and Stratified Experience Replay for the Unitree Go2 (MuJoCo)",
+  "description": "Companion open-source simulation and verification suite for 'From Distributional Operators to Single-Trajectory Simulated Quadruped Control: Online Slow-Jacobian Surrogates and Stratified Experience Replay' (Lippi, Satler & Galatolo, ROBOVIS 2027, Springer CCIS). Translates Self-Consistent Transfer Operator (STO) theory and the Effective Slow Jacobian (J_* = H_* + C_* R_* B_*) into a 100 Hz single-trajectory CPU controller (deployment median 1.21-1.35 ms, max 4.45-7.09 ms, p=70 adaptive parameters, zero GPU) benchmarked on an 18-DOF Unitree Go2 quadruped in 500 Hz MuJoCo and pre-registered N=50 domain-randomized ROS 2 CycloneDDS loopback emulation against a 256-robot STO ensemble reference. Implements: (1) Gait-stratified experience replay B_k (R=4, N_B=32) preserving hold rank >= 25 vs 6 for FIFO-32 (at a documented local tracking trade-off); (2) Koopman-Perron-Frobenius sensitivity filtering S_k with contact-switch contractive damping (gamma_contact=0.70); (3) Three online step-size curvature surrogates -- Mode 1 Chain-Rule (37/50 DR), Mode 2 Secant + kinematic floor (30/50 DR; secant inactive under relinearized/raw/live gradients), and Mode 3 Frobenius surrogate (36/50 DR, 0.189 rad / 0.171 Nm nominal) -- raising chattering onset by at least 1.5x in eta (41.4x lower chattering at eta = 3.00 vs. static GGN past its limit); and (4) External Online Adam and Forgetting-Factor RLS baselines.",
+  "version": "1.0.0",
+  "license": "apache-2.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Lippi, Vittorio",
+      "affiliation": "Calejo Hybrid Intelligence AB, Mellansjö 109, 925 92 Tärnaby, Sweden",
+      "orcid": "0000-0001-5520-8974"
+    },
+    {
+      "name": "Satler, Massimo",
+      "affiliation": "Institute of Mechanical Intelligence, Scuola Superiore Sant'Anna, Via Alamanni 13B, 56010 Ghezzano, San Giuliano Terme (PI), Italy",
+      "orcid": "0000-0001-6731-3114"
+    },
+    {
+      "name": "Galatolo, Stefano",
+      "affiliation": "Dipartimento di Matematica, Università di Pisa, Largo Bruno Pontecorvo 5, 56127 Pisa, Italy",
+      "orcid": "0000-0003-3934-5412"
+    }
+  ],
+  "keywords": [
+    "Self-Consistent Transfer Operators",
+    "Effective Slow Jacobian",
+    "Neural Adaptive Control",
+    "Action Error",
+    "Stratified Experience Replay",
+    "Koopman-Perron-Frobenius Duality",
+    "Barzilai-Borwein Secant",
+    "Frobenius Norm Bound",
+    "Unitree Go2",
+    "Quadruped Locomotion",
+    "MuJoCo",
+    "ROS 2",
+    "CycloneDDS",
+    "Closed-Loop Distribution Shift",
+    "Identifiability Trap",
+    "Period-Doubling Chattering",
+    "Jacobian-Free Control"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.48550/arXiv.2611.15649",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.24112629",
+      "relation": "references",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5220/0015198100004979",
+      "relation": "references",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
+      "identifier": "10.48550/arXiv.2610.22084",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.22774300",
+      "relation": "references",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.1007/s00220-022-04444-4",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/j.robot.2018.05.012",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.3389/fnbot.2017.00049",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.5220/0010554401710178",
+      "relation": "cites",
+      "resource_type": "publication-conferencepaper"
+    }
+  ]
+}
